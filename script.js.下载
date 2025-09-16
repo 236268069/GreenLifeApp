@@ -1,0 +1,157 @@
+// 页面加载完成后执行
+document.addEventListener('DOMContentLoaded', function() {
+    // 垃圾识别功能点击事件
+    const garbageSection = document.getElementById('garbage-identification');
+    const cameraModal = document.getElementById('camera-modal');
+    const closeCamera = document.getElementById('close-camera');
+    const takePhoto = document.getElementById('take-photo');
+    
+    // 打开相机模态框
+    garbageSection.addEventListener('click', function(e) {
+        // 如果点击的是卡片本身或卡片内的按钮，打开相机
+        if (e.target.tagName === 'BUTTON' || e.target.closest('.card-hover')) {
+            cameraModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+            
+            // 模拟相机启动效果
+            const cameraPreview = document.querySelector('#camera-modal .absolute.inset-0');
+            if (cameraPreview) {
+                cameraPreview.style.opacity = '0';
+                setTimeout(() => {
+                    cameraPreview.style.transition = 'opacity 0.5s ease';
+                    cameraPreview.style.opacity = '1';
+                }, 100);
+            }
+        }
+    });
+    
+    // 关闭相机模态框
+    closeCamera.addEventListener('click', function() {
+        closeCameraModal();
+    });
+    
+    // 拍照按钮点击事件
+    takePhoto.addEventListener('click', function() {
+        // 添加拍照动画效果
+        const cameraFlash = document.createElement('div');
+        cameraFlash.style.position = 'fixed';
+        cameraFlash.style.top = '0';
+        cameraFlash.style.left = '0';
+        cameraFlash.style.width = '100%';
+        cameraFlash.style.height = '100%';
+        cameraFlash.style.backgroundColor = 'white';
+        cameraFlash.style.opacity = '0';
+        cameraFlash.style.zIndex = '60';
+        cameraFlash.style.pointerEvents = 'none';
+        document.body.appendChild(cameraFlash);
+        
+        // 闪光动画
+        setTimeout(() => {
+            cameraFlash.style.transition = 'opacity 0.2s ease';
+            cameraFlash.style.opacity = '1';
+            
+            setTimeout(() => {
+                cameraFlash.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(cameraFlash);
+                    
+                    // 显示识别结果提示
+                    alert('拍照功能已触发！在实际应用中，这里将调用设备相机进行拍摄并识别垃圾类型。');
+                }, 200);
+            }, 200);
+        }, 10);
+    });
+    
+    // 点击模态框外部关闭
+    cameraModal.addEventListener('click', function(e) {
+        if (e.target === cameraModal) {
+            closeCameraModal();
+        }
+    });
+    
+    // 关闭相机模态框的函数
+    function closeCameraModal() {
+        // 添加关闭动画
+        const cameraPreview = document.querySelector('#camera-modal .absolute.inset-0');
+        if (cameraPreview) {
+            cameraPreview.style.opacity = '0';
+            
+            setTimeout(() => {
+                cameraModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        } else {
+            cameraModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    }
+    
+    // 为所有卡片添加进入视图动画
+    const observerOptions = {
+        threshold: 0.1
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    // 设置初始动画状态
+    document.querySelectorAll('.card-hover').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+    });
+    
+    // 设置相机扫描线动画
+    const scanLine = document.querySelector('.animate-scan');
+    if (scanLine) {
+        scanLine.style.animation = 'scan 2s linear infinite';
+    }
+    
+    // 底部导航栏交互
+    const navButtons = document.querySelectorAll('footer button');
+    navButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // 移除所有按钮的激活状态
+            navButtons.forEach(btn => {
+                btn.classList.remove('text-primary');
+                btn.classList.add('text-gray-500');
+                const span = btn.querySelector('span');
+                if (span) {
+                    span.classList.remove('font-medium');
+                }
+            });
+            
+            // 添加当前按钮的激活状态
+            this.classList.remove('text-gray-500');
+            this.classList.add('text-primary');
+            const span = this.querySelector('span');
+            if (span) {
+                span.classList.add('font-medium');
+            }
+        });
+    });
+    
+    // 模拟发布动态功能
+    const greenMomentsSection = document.getElementById('green-moments');
+    greenMomentsSection.addEventListener('click', function(e) {
+        if (e.target.tagName === 'BUTTON' || e.target.closest('.card-hover')) {
+            alert('发布动态功能已触发！在实际应用中，这里将打开动态发布界面。');
+        }
+    });
+    
+    // 模拟社区分享功能
+    const communityShareSection = document.getElementById('community-share');
+    communityShareSection.addEventListener('click', function(e) {
+        if (e.target.tagName === 'BUTTON' || e.target.closest('.card-hover')) {
+            alert('社区分享功能已触发！在实际应用中，这里将打开社区界面。');
+        }
+    });
+});

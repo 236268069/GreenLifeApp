@@ -1,0 +1,270 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #f0fdf4; /* 背景色 */
+    color: #1e293b; /* 文字颜色 */
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.animation-delay-300 {
+    animation-delay: 300ms;
+}
+
+.animation-delay-600 {
+    animation-delay: 600ms;
+}
+
+/* 导航栏样式 */
+.nav-gradient {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+/* 圆形图标样式 */
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.icon-circle:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 卡片悬浮效果 */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* 底部导航样式 */
+.bottom-nav-active {
+    color: #22c55e;
+    font-weight: 600;
+}
+
+/* 按钮动画 */
+.btn-pulse {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-pulse::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%, -50%);
+    transform-origin: 50% 50%;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(100, 100);
+        opacity: 0;
+    }
+}
+
+.btn-pulse:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+/* 相机扫描动画 */
+@keyframes scan {
+    0% {
+        top: 25%;
+    }
+    50% {
+        top: 75%;
+    }
+    100% {
+        top: 25%;
+    }
+}
+
+.animate-scan {
+    animation: scan 2s linear infinite;
+}
+
+/* 工具类 */
+.content-auto {
+    content-visibility: auto;
+}
+
+.shadow-soft {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.text-balance {
+    text-wrap: balance;
+}
+
+/* 移动优先响应式设计 */
+
+/* 基础移动样式 */
+body {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 防止文字自动放大 */
+body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/* 调整移动设备上的卡片样式 */
+@media (max-width: 768px) {
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .icon-circle svg {
+        width: 30px;
+        height: 30px;
+    }
+    
+    /* 增大触摸目标 */
+    button, a {
+        touch-action: manipulation;
+    }
+    
+    /* 调整功能模块卡片 */
+    #garbage-identification, #green-moments, #community-share {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    /* 调整按钮大小 */
+    .btn-pulse {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    /* 调整底部导航栏 */
+    footer {
+        padding: 0.75rem 0;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+    }
+    
+    footer button {
+        padding: 0.5rem;
+    }
+    
+    /* 为底部导航栏留出空间 */
+    main {
+        padding-bottom: 6rem;
+    }
+    
+    /* 调整最新动态卡片 */
+    .card-hover {
+        margin-bottom: 1.5rem;
+    }
+    
+    /* 调整相机模态框 */
+    #camera-modal .relative.w-full.max-w-lg.aspect-\[4\/3\] {
+        max-width: none;
+        width: 100%;
+    }
+    
+    #take-photo {
+        width: 14vw;
+        height: 14vw;
+        max-width: 120px;
+        max-height: 120px;
+    }
+    
+    #take-photo div {
+        width: 10vw;
+        height: 10vw;
+        max-width: 80px;
+        max-height: 80px;
+    }
+}
+
+/* 小屏幕手机优化 */
+@media (max-width: 375px) {
+    h1 {
+        font-size: 1.25rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.25rem;
+    }
+    
+    .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    
+    footer i {
+        font-size: 1.25rem;
+    }
+    
+    footer span {
+        font-size: 0.75rem;
+    }
+}
+
+/* 防止横屏时的布局问题 */
+@media (orientation: landscape) {
+    main {
+        padding-bottom: 4rem;
+    }
+    
+    footer {
+        padding: 0.5rem 0;
+    }
+}
